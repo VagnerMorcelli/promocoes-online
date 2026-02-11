@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Promoções</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body> 
+    
+    <h1>TESTE</h1>
+
+<h2>Promoções da Semana</h2>
+
+<div id="lista"></div>
+
+<script>
+
+async function carregar(){
+
+ const res = await fetch("/api/promocoes");
+ const dados = await res.json();
+
+ const lista = document.getElementById("lista");
+ lista.innerHTML="";
+
+ dados.forEach(p=>{
+
+ lista.innerHTML+=`
+ <div class="card">
+
+ <div class="info">
+ <b>${p.produto}</b>
+ <div>${p.promocao}</div>
+ </div>
+
+ <img src="${p.imagem}" class="foto">
+
+ </div>
+ `;
+
+ });
+
+}
+
+carregar();
+
+</script>
+
+</body>
+</html>

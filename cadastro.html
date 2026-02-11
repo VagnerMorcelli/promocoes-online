@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Cadastro Promoções</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>CADASTRO TESTE</h1>
+
+<h2>Cadastro de Promoções</h2>
+
+<input id="produto" placeholder="Produto"><br><br>
+<input id="promocao" placeholder="Promoção"><br><br>
+<input type="file" id="imagem"><br><br>
+
+<button onclick="salvar()">Salvar</button>
+
+<script>
+
+async function salvar(){
+
+const form = new FormData();
+
+form.append("produto",document.getElementById("produto").value);
+form.append("promocao",document.getElementById("promocao").value);
+form.append("imagem",document.getElementById("imagem").files[0]);
+
+await fetch("/api/promocoes",{
+ method:"POST",
+ body:form
+});
+
+alert("Promoção salva!");
+
+}
+
+</script>
+
+</body>
+</html>
